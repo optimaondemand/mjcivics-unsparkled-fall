@@ -1,4 +1,4 @@
-# M/J Civics (Grade 8, first half), Modules 4-5: unsparkled archive
+# M/J Civics (Grade 8, first half), Modules 3-5: unsparkled archive
 
 Pages and Canvas assessment bodies as they stood **before** they were sparkled. Added 2026-11-20. Source course: Fall Canvas course 35; pages from `optimaondemand/mjcivics-lessons`.
 
@@ -85,3 +85,35 @@ Pages and Canvas assessment bodies as they stood **before** they were sparkled. 
 | Quiz | 2271 | 5.32 Quarter 2 Exam |
 | Quiz | 365 | 5.33 Module 5 Outro Wrapper: Course Closing Reflection |
 | Page (not sparkled; live body) | m365-setup-and-file-organization-guide | M365 Setup & File Organization Guide |
+
+
+## Module 3 (added 2026-12-05)
+
+The 18 Module 3 lesson, primary-source and Extension pages (`weeks/week-09` to `week-11`) and the 5 scan images they use, as they stood on `optimaondemand/mjcivics-lessons` at commit `97acdc3` (none of them sparkled). The 24 Module 3 Canvas assessment bodies (6 quizzes, 18 assignments) are in `canvas-35/`, read live from course 35 immediately before they were sparkled.
+
+| Canvas item | File |
+|---|---|
+| 3.1 Module 3 Intro Wrapper | `canvas-35/quiz-310.html` |
+| 3.3 Reading Quiz | `canvas-35/quiz-315.html` |
+| 3.5 Critical Questions | `canvas-35/assignment-590.html` |
+| 3.8 Primary Source Exercise | `canvas-35/assignment-593.html` |
+| 3.10 Extension Assignment: The Massachusetts Constitution | `canvas-35/assignment-594.html` |
+| 3.12 Extension Assignment: Article IV and the 10th Amendment | `canvas-35/assignment-599.html` |
+| 3.14 Extension Assignment: Article V | `canvas-35/assignment-602.html` |
+| 3.15 VR A: The Senate Chamber | `canvas-35/assignment-605.html` |
+| 3.16 VR B: Sorting the Enumerated Powers | `canvas-35/assignment-606.html` |
+| 3.17 Quarter 1 Exam | `canvas-35/quiz-2270.html` |
+| 3.19 Reading Quiz | `canvas-35/quiz-339.html` |
+| 3.21 Critical Questions | `canvas-35/assignment-621.html` |
+| 3.24 Primary Source Exercise | `canvas-35/assignment-626.html` |
+| 3.26 Extension Assignment: The 14th Amendment | `canvas-35/assignment-627.html` |
+| 3.28 Extension Assignment: Age and Citizenship Requirements | `canvas-35/assignment-631.html` |
+| 3.29 VR A: The Oval Office Desk | `canvas-35/assignment-632.html` |
+| 3.30 VR B: The Veto Pen | `canvas-35/assignment-633.html` |
+| 3.32 Reading Quiz | `canvas-35/quiz-352.html` |
+| 3.34 Critical Questions | `canvas-35/assignment-636.html` |
+| 3.37 Primary Source Exercise | `canvas-35/assignment-638.html` |
+| 3.39 Extension Assignment: Washington's Farewell Address | `canvas-35/assignment-639.html` |
+| 3.40 VR A: The Supreme Court Bench | `canvas-35/assignment-640.html` |
+| 3.41 VR B: Force, Will, and Judgment | `canvas-35/assignment-642.html` |
+| 3.42 Module 3 Outro Wrapper | `canvas-35/quiz-354.html` |
