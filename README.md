@@ -1,4 +1,4 @@
-# M/J Civics (Grade 8, first half), Modules 1-5: unsparkled archive
+# M/J Civics (Grade 8, first half), Modules 1-5 and Supplemental: unsparkled archive
 
 Pages and Canvas assessment bodies as they stood **before** they were sparkled. Added 2026-11-20. Source course: Fall Canvas course 35; pages from `optimaondemand/mjcivics-lessons`.
 
@@ -186,3 +186,14 @@ The 10 Module 1 lesson, primary-source and Extension pages (`weeks/week-01` to `
 | 1.22 VR A: Anacyclosis, Walking the Wheel of Constitutions | `canvas-35/assignment-527.html` |
 | 1.23 VR B: Consul for a Day, The Veto in Practice | `canvas-35/assignment-528.html` |
 | 1.24 Module 1 Outro Wrapper | `canvas-35/quiz-286.html` |
+
+
+## Module Supplemental (added 2026-12-07)
+
+The 2 Module Supplemental lesson, primary-source and Extension pages (`appendix/`) and the 0 scan/image files they use, as they stood on `optimaondemand/mjcivics-lessons` at commit `97acdc3` (none sparkled). The 3 Module Supplemental Canvas assessment bodies (1 quizzes, 2 assignments) are in `canvas-35/`, read live from course 35 immediately before they were sparkled.
+
+| Canvas item | File |
+|---|---|
+| Supp.2 Supplemental Assignment 10: Where Law Comes From | `canvas-35/assignment-681.html` |
+| Supp.4 Supplemental Assignment 14: September 11, 2001 | `canvas-35/assignment-682.html` |
+| Supp.5 EOC Practice Exam (Optional, Ungraded) | `canvas-35/quiz-2416.html` |
