@@ -1,4 +1,4 @@
-# M/J Civics (Grade 8, first half), Modules 3-5: unsparkled archive
+# M/J Civics (Grade 8, first half), Modules 2-5: unsparkled archive
 
 Pages and Canvas assessment bodies as they stood **before** they were sparkled. Added 2026-11-20. Source course: Fall Canvas course 35; pages from `optimaondemand/mjcivics-lessons`.
 
@@ -117,3 +117,50 @@ The 18 Module 3 lesson, primary-source and Extension pages (`weeks/week-09` to `
 | 3.40 VR A: The Supreme Court Bench | `canvas-35/assignment-640.html` |
 | 3.41 VR B: Force, Will, and Judgment | `canvas-35/assignment-642.html` |
 | 3.42 Module 3 Outro Wrapper | `canvas-35/quiz-354.html` |
+
+
+## Module 2 (added 2026-12-07)
+
+The 30 Module 2 lesson, primary-source and Extension pages (`weeks/week-03` to `week-08`) and the 11 scan/image files they use, as they stood on `optimaondemand/mjcivics-lessons` at commit `97acdc3` (none sparkled). The 39 Module 2 Canvas assessment bodies (8 quizzes, 31 assignments) are in `canvas-35/`, read live from course 35 immediately before they were sparkled.
+
+| Canvas item | File |
+|---|---|
+| 2.1 Module 2 Intro Wrapper | `canvas-35/quiz-289.html` |
+| 2.3 Reading Quiz | `canvas-35/quiz-290.html` |
+| 2.5 Critical Questions | `canvas-35/assignment-533.html` |
+| 2.8 Primary Source Report | `canvas-35/assignment-536.html` |
+| 2.9 VR A: The State of Nature | `canvas-35/assignment-537.html` |
+| 2.10 VR B: Two Philosophers' Study | `canvas-35/assignment-538.html` |
+| 2.12 Reading Quiz | `canvas-35/quiz-292.html` |
+| 2.14 Critical Questions | `canvas-35/assignment-540.html` |
+| 2.17 Primary Source Report | `canvas-35/assignment-541.html` |
+| 2.18 VR A: The Three-Chambered Hall | `canvas-35/assignment-542.html` |
+| 2.19 VR B: Town Square | `canvas-35/assignment-543.html` |
+| 2.21 Reading Quiz | `canvas-35/quiz-293.html` |
+| 2.23 Critical Questions | `canvas-35/assignment-545.html` |
+| 2.26 Primary Source Report | `canvas-35/assignment-546.html` |
+| 2.28 Extension Assignment: Magna Carta and the Mayflower Compact | `canvas-35/assignment-547.html` |
+| 2.30 Extension Assignment: The Olive Branch Petition | `canvas-35/assignment-548.html` |
+| 2.31 VR A: Independence Hall | `canvas-35/assignment-549.html` |
+| 2.32 VR B: A Confederation of Thirteen Doors | `canvas-35/assignment-550.html` |
+| 2.34 Reading Quiz | `canvas-35/quiz-295.html` |
+| 2.36 Critical Questions | `canvas-35/assignment-552.html` |
+| 2.38 Extension Assignment: Comparing the Two Preambles | `canvas-35/assignment-553.html` |
+| 2.41 Primary Source Exercise | `canvas-35/assignment-554.html` |
+| 2.43 Extension Assignment: The Northwest Ordinance | `canvas-35/assignment-555.html` |
+| 2.44 VR: The Convention Floor | `canvas-35/assignment-556.html` |
+| 2.45 VR A: Madison's Desk | `canvas-35/assignment-558.html` |
+| 2.46 VR B: Reading the Preamble Aloud | `canvas-35/assignment-559.html` |
+| 2.48 Reading Quiz | `canvas-35/quiz-297.html` |
+| 2.50 Critical Questions | `canvas-35/assignment-563.html` |
+| 2.53 Primary Source Report | `canvas-35/assignment-564.html` |
+| 2.55 Extension Assignment: Federalist No. 39 | `canvas-35/assignment-565.html` |
+| 2.56 VR A: Publius's Writing Desk | `canvas-35/assignment-566.html` |
+| 2.57 VR B: The Athenian Assembly Votes to Sail | `canvas-35/assignment-567.html` |
+| 2.59 Reading Quiz | `canvas-35/quiz-300.html` |
+| 2.61 Critical Questions | `canvas-35/assignment-569.html` |
+| 2.64 Primary Source Report | `canvas-35/assignment-570.html` |
+| 2.66 Extension Assignment: The 12th Amendment | `canvas-35/assignment-571.html` |
+| 2.67 VR A: The Electors' Chamber | `canvas-35/assignment-572.html` |
+| 2.68 VR B: Aristotle's Diagnostic Chart | `canvas-35/assignment-573.html` |
+| 2.69 Module 2 Outro Wrapper | `canvas-35/quiz-302.html` |
