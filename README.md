@@ -1,4 +1,4 @@
-# M/J Civics (Grade 8, first half), Modules 2-5: unsparkled archive
+# M/J Civics (Grade 8, first half), Modules 1-5: unsparkled archive
 
 Pages and Canvas assessment bodies as they stood **before** they were sparkled. Added 2026-11-20. Source course: Fall Canvas course 35; pages from `optimaondemand/mjcivics-lessons`.
 
@@ -164,3 +164,25 @@ The 30 Module 2 lesson, primary-source and Extension pages (`weeks/week-03` to `
 | 2.67 VR A: The Electors' Chamber | `canvas-35/assignment-572.html` |
 | 2.68 VR B: Aristotle's Diagnostic Chart | `canvas-35/assignment-573.html` |
 | 2.69 Module 2 Outro Wrapper | `canvas-35/quiz-302.html` |
+
+
+## Module 1 (added 2026-12-07)
+
+The 10 Module 1 lesson, primary-source and Extension pages (`weeks/week-01` to `week-02`) and the 10 scan/image files they use, as they stood on `optimaondemand/mjcivics-lessons` at commit `97acdc3` (none sparkled). The 14 Module 1 Canvas assessment bodies (5 quizzes, 9 assignments) are in `canvas-35/`, read live from course 35 immediately before they were sparkled.
+
+| Canvas item | File |
+|---|---|
+| 1.1 Module 1 Intro Wrapper | `canvas-35/quiz-283.html` |
+| 1.4 Reading Quiz (OD) | `canvas-35/quiz-284.html` |
+| 1.5 Reading Quiz (Live) | `canvas-35/quiz-2272.html` |
+| 1.7 Critical Questions | `canvas-35/assignment-519.html` |
+| 1.11 Primary Source Report | `canvas-35/assignment-520.html` |
+| 1.12 VR A: Walking the Athenian Agora | `canvas-35/assignment-521.html` |
+| 1.13 VR B: The Pnyx, A Citizen's-Eye View of the Assembly | `canvas-35/assignment-522.html` |
+| 1.15 Reading Quiz | `canvas-35/quiz-285.html` |
+| 1.17 Critical Questions | `canvas-35/assignment-524.html` |
+| 1.20 Primary Source Exercise | `canvas-35/assignment-525.html` |
+| 1.21 VR Sync Activity: The Roman Senate House, Debating the Dual Executive | `canvas-35/assignment-526.html` |
+| 1.22 VR A: Anacyclosis, Walking the Wheel of Constitutions | `canvas-35/assignment-527.html` |
+| 1.23 VR B: Consul for a Day, The Veto in Practice | `canvas-35/assignment-528.html` |
+| 1.24 Module 1 Outro Wrapper | `canvas-35/quiz-286.html` |

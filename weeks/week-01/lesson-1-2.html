@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M/J Civics &mdash; 1.8 Lesson (OD)</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS (byte-consistent across this site) ===== */
+    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FDF3E3; }
+    .ow-scale .widget-options { justify-content: space-between; }
+    .ow-scale .widget-options button { flex: 1; text-align: center; }
+    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip.flipped .ow-flip-front { display: none; }
+    .ow-flip.flipped .ow-flip-back { display: block; }
+
+    /* ===== VOCABULARY GLOSSARY (byte-consistent across this site) ===== */
+    .callout { border-radius: 6px; padding: 14px 20px; margin: 14px 0; }
+    .callout .callout-kicker { font-size: 12px; font-weight: bold; margin-bottom: 8px; letter-spacing: 0.4px; }
+    .callout.glossary { background: #EEF1F8; border-left: 5px solid #0E1C42; }
+    .callout.glossary .callout-kicker { color: #0E1C42; }
+    .callout.glossary.foreign { background: #F3EEFB; border-left: 5px solid #7B3FA0; }
+    .callout.glossary.foreign .callout-kicker { color: #5B2E7E; }
+    .glossary-note { font-size: 13px; color: #666; margin: 0 0 10px; }
+    dl.glossary-list { margin: 0; padding: 0; }
+    dl.glossary-list dt { font-weight: bold; color: #0E1C42; font-size: 16px; margin-top: 10px; }
+    dl.glossary-list dt:first-child { margin-top: 0; }
+    dl.glossary-list .phonetic { font-weight: normal; font-style: italic; color: #6b7a99; font-size: 13px; }
+    dl.glossary-list dd { margin: 2px 0 0 0; font-size: 15px; color: #1a2340; line-height: 1.5; }
+
+    /* ===== GLOSS/HOVER/AUDIO (ported from 06MJWorldHistory's validated gloss.css, 2026-07-31 Session 2) ===== */
+    .gloss { position: relative; border-bottom: 1px dotted #2196D0; font-weight: 600; color: #0E1C42; cursor: help; }
+    .gloss:hover .gloss-tip, .gloss:focus .gloss-tip, .gloss.gloss-open .gloss-tip { display: block; }
+    .gloss-tip { display: none; position: absolute; left: 0; bottom: 100%; margin-bottom: 8px; width: 260px; max-width: 70vw; background: #0E1C42; color: #fff; font-weight: normal; font-size: 13px; line-height: 1.5; padding: 10px 12px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 20; }
+    .gloss-tip .gloss-pron { color: #55C8E8; display: block; margin-bottom: 4px; font-style: italic; }
+    .gloss-audio { display: inline-flex; align-items: center; justify-content: center; border: none; background: none; cursor: pointer; font-size: 12px; padding: 0 0 0 2px; vertical-align: middle; color: #1B6A94; }
+    .gloss-audio:hover { color: #0E1C42; }
+    .wrapper-pointer { font-size: 14px; color: #0E1C42; background: #EEF1F8; border-left: 4px solid #6b7a99; border-radius: 4px; padding: 10px 14px; margin: 0 0 18px; }
+
+    /* ===== FIGURE MINI-BIOGRAPHY SIDEBAR ===== */
+    .callout.biography { background: #FBF7EC; border-left: 5px solid #C7922C; display: flex; gap: 16px; align-items: flex-start; }
+    .callout.biography .bio-portrait { width: 110px; height: auto; max-height: 140px; object-fit: cover; border: 1px solid #D0D9E8; border-radius: 4px; flex-shrink: 0; }
+    .callout.biography .bio-body { flex: 1; min-width: 0; }
+    .callout.biography .callout-kicker { color: #8a6010; }
+    .callout.biography .bio-credit { font-size: 12px; color: #6b7a99; font-style: italic; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">M/J CIVICS</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 1</div>
+        <div style="font-size: 12px; color: #666;">Greco-Roman Foundations</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">1.8 Lesson (OD)</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">The Athenian Assembly and Direct Democracy</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Week</div>
+        <div style="font-size: 16px; color: #0e1c42;">Week 1 &middot; Discussion Focus: The Reforms of Cleisthenes</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════
+
+     WHAT IT DOES
+       Adds a "Listen" player that reads the page aloud using the browser's
+       built-in Web Speech API (no accounts, no API keys, works offline once
+       the page is loaded). The paragraph currently being read is highlighted
+       in pale gold and scrolled into view. Works inside a Canvas iframe.
+
+     WHERE TO PASTE
+       Into any GitHub-hosted Optima lesson page (the full-HTML-document kind,
+       NOT Canvas RCE pages — the RCE strips <script>). Paste this whole block
+       just inside the body wrapper, right BEFORE the first content card.
+
+     OPTIONS
+       • Add  data-ra-skip  to any element the reader should NOT read
+         (e.g. the local preview banner, decorative text, answer keys).
+       • Add  data-readaloud-root  to one container to limit reading to it.
+         Default scope: the .canvas-frame wrapper, else <body>.
+
+     NOTES
+       • The player never reads itself, <button> labels, or hidden elements
+         (so unrevealed widget feedback stays unread until shown).
+       • If the browser has no speech voices, the player disables itself
+         with a friendly message instead of breaking the page.
+-->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+    <!-- Lavender title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">1.8 Lesson (OD)</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">The Athenian Assembly and Direct Democracy</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">If power is spread across a Council chosen partly by lot, an Assembly of thousands, and an exile vote with no formal charge, what actually holds a system like that together?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Rebuilding the tribes was <span class="gloss" tabindex="0"><em>Cleisthenes</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Cleisthenes')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">KLYSE-thuh-neez</span>an Athenian reformer who created ten new tribes and gave ordinary citizens the right to speak in the Assembly.</span></span>'s own distinctive move, but it built on a longer process already under way. It was <span class="gloss" tabindex="0"><em>Solon</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Solon')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">SOH-lon</span>an Athenian lawgiver chosen in 594 BC to rewrite the city's laws and fix its debt crisis.</span></span>, back in 594 BC, who deserves the primary credit for breaking the aristocratic families' grip on Athenian politics in the first place: his property classes opened political office to any citizen with enough wealth, aristocrat or not, and by Solon's time plenty of commoners had grown wealthy enough to qualify. <span class="gloss" tabindex="0"><em>Pisistratus</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Pisistratus')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">py-SIS-truh-tuhs</span>an Athenian nobleman who seized power by force in 546 BC but kept most of Solon's reforms in place.</span></span>, for all that he seized power by force, continued this same work. He kept Solon's property requirements in place while elevating wealthy and middle-class commoners and steadily pushing the old aristocratic families further from power. Cleisthenes's reforms, coming after Pisistratus's line was driven out, had a different emphasis: not breaking the aristocracy's economic grip, which Solon and Pisistratus had already accomplished, but increasing the power of the Assembly itself and expanding who could be counted as a citizen in the first place.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain how the Council of Five Hundred was selected and why it, not the Assembly, controlled the practical agenda under Cleisthenes's system.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> describe how the Assembly practiced direct democracy, and why that is different from a representative system.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain the purpose of ostracism, and how the Council, Assembly, and ostracism worked together to keep any one person or faction from holding power too long.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED FOR THIS LESSON</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Lesson 1.1, since this lesson builds directly on Solon's and Pisistratus's reforms</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;">This lesson page, read in full before Primary Source 2 (Plutarch's <em>Life of Solon</em>)</div>
+        </div>
+    </div>
+
+    <!-- PART 1 -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;"><span>&#128218; PART 1 &middot; THE COUNCIL OF FIVE HUNDRED</span><span style="background: #C7922C; color: #fff; font-size: 13px; padding: 3px 10px; border-radius: 10px; white-space: nowrap;">10 min</span></div>
+
+        <div class="callout glossary">
+            <div class="callout-kicker">&#128214; Glossary of Subject Vocabulary</div>
+            <p class="glossary-note">Reviewing a few terms from Lesson 1.1, plus two new ones.</p>
+            <dl class="glossary-list">
+                <dt id="gloss-aristocracy-12">aristocracy <span class="phonetic">(air-ih-STOK-ruh-see)</span> <button class="gloss-audio" data-term="aristocracy" aria-label="Play pronunciation of aristocracy" onclick="speakGloss(event,'aristocracy')">&#128266;</button></dt>
+                <dd>a government, or ruling class, made up of a small group of noble, &ldquo;well-born&rdquo; families.</dd>
+                <dt id="gloss-democracy-12">democracy <span class="phonetic">(dih-MOK-ruh-see)</span> <button class="gloss-audio" data-term="democracy" aria-label="Play pronunciation of democracy" onclick="speakGloss(event,'democracy')">&#128266;</button></dt>
+                <dd>a government in which the people rule themselves, directly or through leaders they choose.</dd>
+                <dt id="gloss-direct-democracy">direct democracy <span class="phonetic"></span> <button class="gloss-audio" data-term="direct democracy" aria-label="Play pronunciation of direct democracy" onclick="speakGloss(event,'direct democracy')">&#128266;</button></dt>
+                <dd>a system where citizens vote on laws themselves, in person, instead of choosing representatives to vote for them.</dd>
+                <dt id="gloss-draconian-12">draconian <span class="phonetic">(druh-KOH-nee-un)</span> <button class="gloss-audio" data-term="draconian" aria-label="Play pronunciation of draconian" onclick="speakGloss(event,'draconian')">&#128266;</button></dt>
+                <dd>describes rules or punishments that are much too harsh. The word comes from the lawgiver Draco.</dd>
+                <dt id="gloss-ostracism">ostracism <span class="phonetic">(OSS-truh-siz-um)</span> <button class="gloss-audio" data-term="ostracism" aria-label="Play pronunciation of ostracism" onclick="speakGloss(event,'ostracism')">&#128266;</button></dt>
+                <dd>a vote by the Assembly to banish a citizen from Athens for ten years, without any criminal charge, used to remove anyone gaining too much power.</dd>
+                <dt id="gloss-tyranny-12">tyranny <span class="phonetic">(TEER-uh-nee)</span> <button class="gloss-audio" data-term="tyranny" aria-label="Play pronunciation of tyranny" onclick="speakGloss(event,'tyranny')">&#128266;</button></dt>
+                <dd>rule by a tyrant; a type of government where one person holds power outside the city's normal system for choosing leaders.</dd>
+                <dt id="gloss-tyrant-12">tyrant <span class="phonetic">(TY-rant)</span> <button class="gloss-audio" data-term="tyrant" aria-label="Play pronunciation of tyrant" onclick="speakGloss(event,'tyrant')">&#128266;</button></dt>
+                <dd>in ancient Greece, a ruler who took power outside the city's normal system for choosing leaders.</dd>
+            </dl>
+        </div>
+
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Rebuilding the tribes was Cleisthenes's own special contribution. But it built on a longer process that was already underway. <span class="gloss" tabindex="0"><em>Solon</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Solon')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">SOH-lon</span>an Athenian lawgiver chosen in 594 BC to rewrite the city's laws and fix its debt crisis.</span></span>, back in 594 BC, deserves most of the credit for breaking the <span class="gloss" tabindex="0">aristocratic<button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'aristocratic')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">air-ih-STOK-ruh-see</span>a government, or ruling class, made up of a small group of noble, &ldquo;well-born&rdquo; families.</span></span> families' grip on Athenian politics in the first place. His property classes opened political office to any citizen with enough wealth. It did not matter if that citizen was an aristocrat or not. By Solon's time, plenty of commoners had grown wealthy enough to qualify. <span class="gloss" tabindex="0"><em>Pisistratus</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Pisistratus')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">py-SIS-truh-tuhs</span>an Athenian nobleman who seized power by force in 546 BC but kept most of Solon's reforms in place.</span></span> seized power by force, but he continued this same work instead of reversing it. He kept Solon's property rules firmly in place. He lifted up wealthy and middle-class commoners. He steadily pushed the aristocratic families further from real power. Cleisthenes came only after Pisistratus's family was finally driven out. His reforms had a somewhat different focus. Cleisthenes was not trying to break the <span class="gloss" tabindex="0">aristocracy<button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'aristocracy')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">air-ih-STOK-ruh-see</span>a government, or ruling class, made up of a small group of noble, &ldquo;well-born&rdquo; families.</span></span>'s economic grip. Solon and Pisistratus had already done most of that work. Instead, Cleisthenes focused on increasing the power of the Assembly itself. He also focused on expanding who could count as a citizen in the first place. With that background in place, here are the specific institutions Cleisthenes built. We will also look at the pieces later reformers would still need to finish.</p>
+
+        <div class="optima-widget ow-reflect">
+          <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+          <div class="widget-question">Before you read on: do you think a body chosen partly by election and partly by random lot would tend to be more, or less, dominated by wealthy citizens than a body chosen by election alone? (No wrong answer, just check in with yourself.)</div>
+          <div class="widget-options">
+            <button data-response="Reasonable guess. Watch for exactly how the two-stage process the lesson describes plays out in practice.">&#129300; More dominated, since wealth still matters somewhere in the process</button>
+            <button data-response="Worth testing against the text below, since the lot itself is genuinely random.">&#129488; Less dominated, since the lot removes wealth from the final step</button>
+            <button data-response="Good instinct. The lesson is about to show you exactly where wealth still enters the process, even with a lottery involved.">&#128064; Somewhere in between, depending on how the process actually works</button>
+          </div>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
+
+        <div class="callout glossary foreign">
+            <div class="callout-kicker">&#127760; Foreign Language Vocabulary</div>
+            <p class="glossary-note">Reviewing Lesson 1.1's Greek terms, plus new ones for the institutions below.</p>
+            <dl class="glossary-list">
+                <dt id="gloss-boule"><em>Boule</em> <span class="phonetic">(BOO-lay)</span> <button class="gloss-audio" data-term="Boule" aria-label="Play pronunciation of Boule" onclick="speakGloss(event,'Boule')">&#128266;</button></dt>
+                <dd>the Greek name for the Council of Five Hundred, which prepared business for the Assembly.</dd>
+                <dt id="gloss-cleisthenes-12"><em>Cleisthenes</em> <span class="phonetic">(KLYSE-thuh-neez)</span> <button class="gloss-audio" data-term="Cleisthenes" aria-label="Play pronunciation of Cleisthenes" onclick="speakGloss(event,'Cleisthenes')">&#128266;</button></dt>
+                <dd>an Athenian reformer who created ten new tribes and gave ordinary citizens the right to speak in the Assembly.</dd>
+                <dt id="gloss-draco-12"><em>Draco</em> <span class="phonetic">(DRAY-koh)</span> <button class="gloss-audio" data-term="Draco" aria-label="Play pronunciation of Draco" onclick="speakGloss(event,'Draco')">&#128266;</button></dt>
+                <dd>the first Athenian lawgiver to write Athens's laws down, in 621 BC.</dd>
+                <dt id="gloss-ekklesia"><em>Ekklesia</em> <span class="phonetic">(eh-KLEE-see-uh)</span> <button class="gloss-audio" data-term="Ekklesia" aria-label="Play pronunciation of Ekklesia" onclick="speakGloss(event,'Ekklesia')">&#128266;</button></dt>
+                <dd>the Greek name for the Athenian Assembly, where every adult male citizen could speak and vote directly.</dd>
+                <dt id="gloss-ephialtes"><em>Ephialtes</em> <span class="phonetic">(ee-fee-AL-teez)</span> <button class="gloss-audio" data-term="Ephialtes" aria-label="Play pronunciation of Ephialtes" onclick="speakGloss(event,'Ephialtes')">&#128266;</button></dt>
+                <dd>a reformer who, with Pericles, created a stipend so poorer citizens could afford to serve on the Council.</dd>
+                <dt id="gloss-eupatridae-12"><em>eupatridae</em> <span class="phonetic">(yoo-PAT-rih-dye)</span> <button class="gloss-audio" data-term="eupatridae" aria-label="Play pronunciation of eupatridae" onclick="speakGloss(event,'eupatridae')">&#128266;</button></dt>
+                <dd>the small group of noble, &ldquo;well-born&rdquo; families who ruled early Athens.</dd>
+                <dt id="gloss-pentacosiomedimni-12"><em>pentacosiomedimni</em> <span class="phonetic">(pen-tuh-koh-see-oh-meh-DIM-nee)</span> <button class="gloss-audio" data-term="pentacosiomedimni" aria-label="Play pronunciation of pentacosiomedimni" onclick="speakGloss(event,'pentacosiomedimni')">&#128266;</button></dt>
+                <dd>the richest of Solon's four property classes.</dd>
+                <dt id="gloss-pericles"><em>Pericles</em> <span class="phonetic">(PEH-rih-kleez)</span> <button class="gloss-audio" data-term="Pericles" aria-label="Play pronunciation of Pericles" onclick="speakGloss(event,'Pericles')">&#128266;</button></dt>
+                <dd>a reformer who, with Ephialtes, helped the Assembly gain the upper hand over the Council in the 450s BC.</dd>
+                <dt id="gloss-pisistratus-12"><em>Pisistratus</em> <span class="phonetic">(py-SIS-truh-tuhs)</span> <button class="gloss-audio" data-term="Pisistratus" aria-label="Play pronunciation of Pisistratus" onclick="speakGloss(event,'Pisistratus')">&#128266;</button></dt>
+                <dd>an Athenian nobleman who seized power by force in 546 BC but kept most of Solon's reforms in place.</dd>
+                <dt id="gloss-pnyx"><em>Pnyx</em> <span class="phonetic">(puh-NIKS)</span> <button class="gloss-audio" data-term="Pnyx" aria-label="Play pronunciation of Pnyx" onclick="speakGloss(event,'Pnyx')">&#128266;</button></dt>
+                <dd>the hill where the Athenian Assembly met to debate and vote.</dd>
+                <dt id="gloss-seisachtheia-12"><em>seisachtheia</em> <span class="phonetic">(say-sahk-THAY-uh)</span> <button class="gloss-audio" data-term="seisachtheia" aria-label="Play pronunciation of seisachtheia" onclick="speakGloss(event,'seisachtheia')">&#128266;</button></dt>
+                <dd>Solon's reform that canceled crushing debts and freed debt slaves; the word means &ldquo;shaking-off of burdens.&rdquo;</dd>
+                <dt id="gloss-solon-12"><em>Solon</em> <span class="phonetic">(SOH-lon)</span> <button class="gloss-audio" data-term="Solon" aria-label="Play pronunciation of Solon" onclick="speakGloss(event,'Solon')">&#128266;</button></dt>
+                <dd>an Athenian lawgiver chosen in 594 BC to rewrite the city's laws and fix its debt crisis.</dd>
+                <dt id="gloss-thetes-12"><em>thetes</em> <span class="phonetic">(THAY-teez)</span> <button class="gloss-audio" data-term="thetes" aria-label="Play pronunciation of thetes" onclick="speakGloss(event,'thetes')">&#128266;</button></dt>
+                <dd>the poorest of Solon's four property classes, owning little or no land.</dd>
+                <dt id="gloss-zeugetai-12"><em>zeugetai</em> <span class="phonetic">(zoog-EH-tye)</span> <button class="gloss-audio" data-term="zeugetai" aria-label="Play pronunciation of zeugetai" onclick="speakGloss(event,'zeugetai')">&#128266;</button></dt>
+                <dd>the middle class of Solon's four property classes, mostly farmers with a modest amount of land.</dd>
+            </dl>
+        </div>
+
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">The <strong>Council of Five Hundred</strong>, also called the <span class="gloss" tabindex="0"><em>Boule</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Boule')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">BOO-lay</span>the Greek name for the Council of Five Hundred, which prepared business for the Assembly.</span></span>, replaced Solon's smaller Council of Four Hundred. Each year, fifty men were chosen from each of the ten new tribes to serve on this council. The choosing happened in two stages. First, each deme, or local district, held its own election to pick its candidates. In practice, this first election favored wealthier and middle-class residents. Serving on the Council took a lot of time. A man who worked for daily wages could not easily give up a year of earning a living. Only after that first election did the final choice happen by lot. This means by random chance, not by more voting. The Council prepared the agenda for the full citizen Assembly. It also watched over the city's officials and handled day-to-day business. Because the Council controlled that agenda, the Boule actually held the real power at first, not the Assembly. This did not change right away. It took another generation for this balance to shift. In the 460s and 450s BC, two later reformers named <span class="gloss" tabindex="0"><em>Ephialtes</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Ephialtes')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">ee-fee-AL-teez</span>a reformer who, with Pericles, created a stipend so poorer citizens could afford to serve on the Council.</span></span> and <span class="gloss" tabindex="0"><em>Pericles</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Pericles')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">PEH-rih-kleez</span>a reformer who, with Ephialtes, helped the Assembly gain the upper hand over the Council in the 450s BC.</span></span> created a stipend. This was a small daily payment for serving on the Council. This one change made it possible for the poorest citizens, the <span class="gloss" tabindex="0"><em>thetes</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'thetes')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">THAY-teez</span>the poorest of Solon's four property classes, owning little or no land.</span></span>, to serve at all. They no longer had to give up a year of wages to do so. Only after that change did the Assembly truly gain the upper hand in setting its own agenda. Choosing by lot is worth pausing on, once it applied to a wide pool of citizens and not just the wealthy. The Athenians believed that rotating ordinary citizens through office by pure chance helped protect the system. It stopped a small, permanent political class from taking over. It also meant they were not always electing the richest or most persuasive speakers.</p>
+
+        <div class="callout biography" id="bio-ephialtes">
+            <div class="bio-body">
+                <div class="callout-kicker">&#128100; Who Was Ephialtes?</div>
+                <p style="font-size: 15px; color: #1a2340; line-height: 1.55; margin: 0;">Ephialtes was an Athenian reformer active in the 460s BC, a generation after Cleisthenes. Alongside a younger ally named Pericles, Ephialtes created a small daily payment for serving on the Council of Five Hundred, a stipend that let poorer citizens, who could not otherwise give up a year's wages, finally serve. That single change let the Assembly gain the upper hand over the Council in setting its own agenda, completing a shift toward direct citizen power that Cleisthenes had begun but not finished. Ephialtes did not enjoy his victory for long: he was assassinated in 461 BC, and the exact circumstances were never fully known. Pericles carried the reforms forward without him.</p>
+                <p class="bio-credit">No surviving portrait or sculpture of Ephialtes has been located; flagged here rather than substituting an unrelated image.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PART 2 -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;"><span>&#128218; PART 2 &middot; THE ASSEMBLY AND OSTRACISM</span><span style="background: #C7922C; color: #fff; font-size: 13px; padding: 3px 10px; border-radius: 10px; white-space: nowrap;">5 min</span></div>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 0 0 8px 0;">The Assembly: Direct Democracy Itself</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The <strong>Assembly</strong>, called the <span class="gloss" tabindex="0"><em>Ekklesia</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Ekklesia')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">eh-KLEE-see-uh</span>the Greek name for the Athenian Assembly, where every adult male citizen could speak and vote directly.</span></span> in Greek, was the place where every adult male citizen could speak and vote directly. This was not some elected representative speaking for him. The citizen spoke and voted himself, on matters of war, peace, new laws, and public spending. This is what historians call <span class="gloss" tabindex="0">direct democracy<button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'direct democracy')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">dih-REKT dih-MOK-ruh-see</span>a system where citizens vote on laws themselves, in person, instead of choosing representatives to vote for them.</span></span>. The citizens are not choosing someone else to rule for them. They are ruling themselves, in person, with their own votes. The Assembly met on the <span class="gloss" tabindex="0"><em>Pnyx</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Pnyx')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">puh-NIKS</span>the hill where the Athenian Assembly met to debate and vote.</span></span>, a hill overlooking the city. Thousands of Athenians would gather there to debate loudly and then vote by a simple show of hands.</p>
+
+        <div class="callout biography" id="landmark-town-meeting">
+            <img class="bio-portrait" src="../../assets/landmark-photos/week01-landmark-faneuil-hall.jpg" alt="Faneuil Hall, Boston, Massachusetts" loading="lazy">
+            <div class="bio-body">
+                <div class="callout-kicker">&#127963; The New England Town Meeting</div>
+                <p style="font-size: 15px; color: #1a2340; line-height: 1.55; margin: 0 0 10px 0;">New England's town meeting traces back to the 1630s, when Puritan settlers in Massachusetts and Connecticut needed a way to run their new towns without waiting for instructions from officials back in England. Voters, at first only adult male property owners, gathered in person in the meetinghouse to decide local business directly: which roads to build, how much to tax themselves, who would serve as constable or selectman. No representative decided these questions for them. Any voter could stand up, propose an idea, and vote, the same basic arrangement Athens had built two thousand years before.</p>
+                <p style="font-size: 15px; color: #1a2340; line-height: 1.55; margin: 0 0 10px 0;">The town meeting became a training ground for revolution. In the 1760s and 1770s, Boston held many of its town meetings at Faneuil Hall, and those meetings turned into some of the loudest protests against British taxes. Samuel Adams and the Sons of Liberty used them to organize resistance to the Stamp Act and the Tea Act, then spread their arguments to other towns through committees of correspondence. Faneuil Hall earned the nickname &ldquo;the Cradle of Liberty&rdquo; for exactly this reason. By the time the war actually began, many New England towns had already practiced direct self-government, in public, by open vote, for well over a hundred years.</p>
+                <p style="font-size: 15px; color: #1a2340; line-height: 1.55; margin: 0 0 10px 0;">That habit did not disappear once the United States became a country. Many small New England towns still hold an open town meeting every year, where any registered voter can attend, debate the budget, and vote directly on local questions, with no representative required. The same basic idea also shaped how America organizes elections on a much larger scale. A caucus, where party members gather in person at the precinct level to debate and choose candidates by a show of hands or a headcount, runs on the same principle as a town meeting: decide directly, together, in one room. Primary elections later grew out of that same push to let ordinary voters, not just party leaders, choose who runs for office.</p>
+                <p style="font-size: 15px; color: #1a2340; line-height: 1.55; margin: 0;">Athens could never have imagined Boston, or a modern presidential primary. But the basic idea, that ordinary citizens can gather and rule themselves directly, crossed an ocean and outlived the empire that first tried it.</p>
+                <p class="bio-credit">Faneuil Hall, Boston, Massachusetts. Built 1742&ndash;43; enlarged 1805. (Photo: Daderot, 2005. Image: Wikimedia Commons, CC BY-SA 3.0.)</p>
+            </div>
+        </div>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Ostracism: A Safety Valve</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">A third institution, added a few years later, was <span class="gloss" tabindex="0">ostracism<button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'ostracism')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">OSS-truh-siz-um</span>a vote by the Assembly to banish a citizen from Athens for ten years, without any criminal charge, used to remove anyone gaining too much power.</span></span>. Once a year, the Assembly could vote to exile, or banish, any single citizen from Athens for ten full years. This was not a criminal punishment for breaking a law. Instead, it worked like a safety valve. It was a way to remove anyone who was gaining so much personal power or popularity that he threatened the <span class="gloss" tabindex="0">democracy<button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'democracy')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">dih-MOK-ruh-see</span>a government in which the people rule themselves, directly or through leaders they choose.</span></span> itself. No formal criminal charge was ever needed to ostracize a man. The Assembly simply needed enough votes cast against his name.</p>
+    </div>
+
+    <!-- PART 3 -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;"><span>&#128218; PART 3 &middot; WHY THE COMBINATION MATTERED</span><span style="background: #C7922C; color: #fff; font-size: 13px; padding: 3px 10px; border-radius: 10px; white-space: nowrap;">4 min</span></div>
+
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Together, these three institutions, the Council, the Assembly, and ostracism, answer one of the oldest political questions there is: who rules a city, and what stops that rule from turning back into <span class="gloss" tabindex="0">tyranny<button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'tyranny')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">TEER-uh-nee</span>rule by a tyrant; a type of government where one person holds power outside the city's normal system for choosing leaders.</span></span>? <span class="gloss" tabindex="0"><em>Cleisthenes</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Cleisthenes')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">KLYSE-thuh-neez</span>an Athenian reformer who created ten new tribes and gave ordinary citizens the right to speak in the Assembly.</span></span> gave his answer, and <span class="gloss" tabindex="0"><em>Ephialtes</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Ephialtes')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">ee-fee-AL-teez</span>a reformer who, with Pericles, created a stipend so poorer citizens could afford to serve on the Council.</span></span> and <span class="gloss" tabindex="0"><em>Pericles</em><button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'Pericles')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">PEH-rih-kleez</span>a reformer who, with Ephialtes, helped the Assembly gain the upper hand over the Council in the 450s BC.</span></span> later completed it. Their answer was to spread power as widely as possible and to rotate it constantly. This way, no single group could ever hold power long enough to abuse it. Notice, though, what this system does <em>not</em> have. Athens had no independent court system in the modern sense. It had no separation of powers as we would recognize it today. It had no written bill of rights protecting individual citizens from the state. Athenian <span class="gloss" tabindex="0">democracy<button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'democracy')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">dih-MOK-ruh-see</span>a government in which the people rule themselves, directly or through leaders they choose.</span></span> protected liberty mainly through active participation and constant rotation of office. It did not protect liberty through fixed, structural limits placed on power itself. Later this quarter, when you reach the American Constitutional Convention, watch closely. Notice how very differently James Madison and the other framers chose to answer this same ancient question.</p>
+
+        <div class="optima-widget ow-scale">
+          <div class="widget-kicker">&#9889; TRY IT &middot; MATCH THE INSTITUTION TO ITS JOB</div>
+          <div class="widget-question">For each description below, pick the institution that actually did that job.</div>
+
+          <div class="widget-row" data-correct="0" data-fb="Right. The Council of Five Hundred, not the Assembly, prepared the agenda and supervised magistrates, giving it the practical upper hand under Cleisthenes's system." data-hint="Reread Part 1: this body's control over the agenda is exactly what gave it the practical upper hand.">
+            <div class="widget-row-prompt">1. Prepared the Assembly's agenda and supervised the magistrates day to day</div>
+            <div class="widget-options">
+              <button data-choice="0">The Council of Five Hundred</button>
+              <button data-choice="1">The Areopagus</button>
+              <button data-choice="2">Ostracism vote</button>
+              <button data-choice="3">The Assembly itself</button>
+            </div>
+          </div>
+
+          <div class="widget-row" data-correct="3" data-fb="Right. The Ekklesia, the Assembly, is where every adult male citizen voted directly, without a representative standing in for him." data-hint="This is the body described as 'direct democracy' in Part 2, where citizens rule rather than choose someone to rule for them.">
+            <div class="widget-row-prompt">2. Let every adult male citizen speak and vote directly on war, peace, laws, and spending</div>
+            <div class="widget-options">
+              <button data-choice="0">Selection by lot alone</button>
+              <button data-choice="1">A stipend system</button>
+              <button data-choice="2">The Council of Five Hundred</button>
+              <button data-choice="3">The Assembly</button>
+            </div>
+          </div>
+
+          <div class="widget-row" data-correct="3" data-fb="Right. Ostracism let the Assembly exile a citizen for ten years with no formal charge, as a safety valve against anyone growing too powerful." data-hint="Part 2 calls this the institution that required 'no formal charge,' just enough votes." >
+            <div class="widget-row-prompt">3. Allowed the Assembly to exile a citizen for ten years with no formal charge required</div>
+            <div class="widget-options">
+              <button data-choice="0">The Council of Five Hundred</button>
+              <button data-choice="1">Election by deme</button>
+              <button data-choice="2">The stipend reform of Ephialtes and Pericles</button>
+              <button data-choice="3">Ostracism</button>
+            </div>
+          </div>
+
+          <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- What You'll Do Next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Primary Source 2</strong> (GitHub lesson page)</div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Plutarch's <em>Life of Solon</em>, ch. 18, on the four property classes and the popular courts.</div>
+            </div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>1.11 Primary Source Report</strong> (Canvas, Tier 3)</div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short Word document drawing on both this week's primary sources, Aristotle and Plutarch.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; CARRY THIS FORWARD</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Athenian <span class="gloss" tabindex="0">democracy<button class="gloss-audio" aria-label="Play pronunciation" onclick="speakGloss(event,'democracy')">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">dih-MOK-ruh-see</span>a government in which the people rule themselves, directly or through leaders they choose.</span></span> protected liberty through participation and rotation, spreading power across the Council, the Assembly, and ostracism, rather than through the structural limits on power you will see in later weeks. Next week, in Rome, you will meet a very different answer to the same question: instead of rotating everyone through office, the Romans split executive power between two rival Consuls and built a Senate and Assemblies around them.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; M/J CIVICS &middot; Quarter 1 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">1.8 Lesson (OD) &middot; The Athenian Assembly and Direct Democracy</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME (byte-consistent across this site) ===== -->
+<script>
+function speakGloss(e, text) {
+  e.stopPropagation();
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+}
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      w.querySelectorAll('.ow-flip.flipped').forEach(function (c) { c.classList.remove('flipped'); });
+      if (w.classList.contains('ow-flip')) { w.classList.remove('flipped'); }
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button, .ow-scale .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); return; }
+  });
+})();
+</script>
+
+</body>
+</html>
